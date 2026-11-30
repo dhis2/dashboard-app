@@ -8,7 +8,12 @@ import {
     REPORT_TABLE,
     VISUALIZATION,
 } from '../../../../../modules/itemTypes.js'
-import { hasPluginAccess } from '../plugin.js'
+import { loadExternalScript } from '../loadExternalScript.js'
+import { getPluginLaunchUrl, hasPluginAccess, load } from '../plugin.js'
+
+jest.mock('../loadExternalScript.js', () => ({
+    loadExternalScript: jest.fn(),
+}))
 
 describe('hasPluginAccess', () => {
     test.each([CHART, REPORT_TABLE, VISUALIZATION])(
@@ -78,4 +83,89 @@ describe('hasPluginAccess', () => {
     test('does not check authorities for APP', () => {
         expect(hasPluginAccess(APP, [])).toBe(true)
     })
+})
+
+describe('getPluginLaunchUrl', () => {
+    const baseUrl = 'https://dhis2.test'
+
+    test.each([EVENT_REPORT, EVENT_CHART, VISUALIZATION, MAP])(
+        'does not throw for %s when apps is not passed',
+        (type) => {
+            expect(() =>
+                getPluginLaunchUrl(type, undefined, baseUrl)
+            ).not.toThrow()
+        }
+    )
+
+    test('falls back to the bundled path when apps is not passed', () => {
+        expect(getPluginLaunchUrl(VISUALIZATION, undefined, baseUrl)).toBe(
+            `${baseUrl}/dhis-web-data-visualizer/plugin.html`
+        )
+    })
+
+    test('uses the installed app plugin url when available', () => {
+        const apps = [
+            {
+                key: 'data-visualizer',
+                pluginLaunchUrl: `${baseUrl}/api/apps/data-visualizer/plugin.html`,
+            },
+        ]
+
+        expect(getPluginLaunchUrl(VISUALIZATION, apps, baseUrl)).toBe(
+            `${baseUrl}/api/apps/data-visualizer/plugin.html`
+        )
+    })
+})
+
+describe('load', () => {
+    const baseUrl = 'https://dhis2.test'
+
+    afterEach(() => {
+        delete global.eventReportPlugin
+        delete global.eventChartPlugin
+        jest.clearAllMocks()
+    })
+
+    test.each([
+        [
+            EVENT_REPORT,
+            'eventReportPlugin',
+            '/dhis-web-event-reports/eventreport.js',
+        ],
+        [
+            EVENT_CHART,
+            'eventChartPlugin',
+            '/dhis-web-event-visualizer/eventchart.js',
+        ],
+    ])(
+        'loads the %s plugin script and calls the plugin',
+        async (type, globalName, scriptPath) => {
+            const mockPlugin = { load: jest.fn() }
+
+            // the plugin script defines the global when it is evaluated
+            loadExternalScript.mockImplementation((src) =>
+                Promise.resolve().then(() => {
+                    if (src.endsWith(scriptPath)) {
+                        global[globalName] = mockPlugin
+                    }
+                })
+            )
+
+            await load(
+                { id: 'rainbow', type },
+                { id: 'rainbowVis' },
+                { credentials: { baseUrl } }
+            )
+
+            expect(loadExternalScript.mock.calls.map(([src]) => src)).toContain(
+                `${baseUrl}${scriptPath}`
+            )
+            expect(mockPlugin.load).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    id: 'rainbowVis',
+                    el: 'item-rainbow',
+                })
+            )
+        }
+    )
 })

@@ -25,8 +25,13 @@ const renderLegacyPlugin = () =>
         />
     )
 
+beforeEach(() => {
+    jest.spyOn(console, 'error').mockImplementation(() => {})
+})
+
 afterEach(() => {
     mockAuthorities = []
+    jest.restoreAllMocks()
     jest.clearAllMocks()
 })
 
@@ -53,11 +58,13 @@ test('renders the missing authority message when the plugin fails to load withou
 
 test('renders the error message when the plugin fails to load with the app authority', async () => {
     mockAuthorities = ['M_dhis-web-event-reports']
-    load.mockRejectedValue()
+    const error = new Error('plugin failed')
+    load.mockRejectedValue(error)
 
     renderLegacyPlugin()
 
     expect(
         await screen.findByText('There was an error loading data for this item')
     ).toBeInTheDocument()
+    expect(console.error).toHaveBeenCalledWith(error)
 })

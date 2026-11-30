@@ -48,7 +48,10 @@ const LegacyPlugin = ({
             load(item, visualization, {
                 credentials: { baseUrl },
                 activeType,
-            }).catch(() => setLoadFailed(true))
+            }).catch((error) => {
+                console.error(error)
+                setLoadFailed(true)
+            })
         }
 
         prevItem.current = item
