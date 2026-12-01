@@ -38,7 +38,7 @@ export const getPluginLaunchUrl = (type, apps, baseUrl) => {
     // 2. fallback to default hardcoded path for the core (bundled) apps
     const appKey = itemTypeMap[type].appKey
 
-    const appDetails = appKey && apps.find((app) => app.key === appKey)
+    const appDetails = appKey && apps?.find((app) => app.key === appKey)
 
     if (appDetails) {
         return appDetails.pluginLaunchUrl
@@ -103,10 +103,6 @@ export const pluginIsAvailable = (type, apps) =>
     Boolean(itemTypeToGlobalVariable[type])
 
 const loadPlugin = async ({ type, config, credentials }) => {
-    if (!pluginIsAvailable(type)) {
-        return
-    }
-
     const plugin = await fetchPlugin(type, credentials.baseUrl)
 
     if (!(plugin && plugin.load)) {
