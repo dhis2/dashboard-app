@@ -1,3 +1,10 @@
+## [101.7.3](https://github.com/dhis2/dashboard-app/compare/v101.7.2...v101.7.3) (2026-12-01)
+
+
+### Bug Fixes
+
+* fix regression where EV/ER items didn't load (DHIS2-22618) ([#3369](https://github.com/dhis2/dashboard-app/issues/3369)) ([daafbad](https://github.com/dhis2/dashboard-app/commit/daafbad7e7c56273f6ae252ea982a6db658871fc))
+
 ## [101.7.2](https://github.com/dhis2/dashboard-app/compare/v101.7.1...v101.7.2) (2026-10-29)
 
 
