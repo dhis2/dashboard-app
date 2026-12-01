@@ -1,3 +1,10 @@
+## [101.7.4](https://github.com/dhis2/dashboard-app/compare/v101.7.3...v101.7.4) (2026-12-01)
+
+
+### Bug Fixes
+
+* upgrade analytics to get the org unit apostrophe fix (DHIS2-17302) ([#3372](https://github.com/dhis2/dashboard-app/issues/3372)) ([aacc9b7](https://github.com/dhis2/dashboard-app/commit/aacc9b7f24faa5afaf16e43ef504b9bc32a457f7))
+
 ## [101.7.3](https://github.com/dhis2/dashboard-app/compare/v101.7.2...v101.7.3) (2026-12-01)
 
 
