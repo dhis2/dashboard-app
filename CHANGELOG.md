@@ -1,3 +1,10 @@
+## [101.7.5](https://github.com/dhis2/dashboard-app/compare/v101.7.4...v101.7.5) (2026-12-02)
+
+
+### Bug Fixes
+
+* disable non-LL event visualizations items in search results ([#3373](https://github.com/dhis2/dashboard-app/issues/3373)) ([b56dec6](https://github.com/dhis2/dashboard-app/commit/b56dec6057fd3e67ddd549e7a9ca2e0771f1224c))
+
 ## [101.7.4](https://github.com/dhis2/dashboard-app/compare/v101.7.3...v101.7.4) (2026-12-01)
 
 
