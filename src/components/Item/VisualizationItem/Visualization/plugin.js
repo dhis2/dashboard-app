@@ -96,7 +96,6 @@ export const getPluginLaunchUrl = ({
 }) => {
     // 1. lookup in api/apps for the "manually installed" app, this can be a new version for a core (bundled) app
     // 2. fallback to default hardcoded path for the core (bundled) apps
-    // apps is not passed when loading the legacy plugins (see loadPlugin)
     const appKey = getAppKey(type, serverVersion)
 
     const appDetails = appKey && apps.find((app) => app.key === appKey)
@@ -164,14 +163,6 @@ export const pluginIsAvailable = ({ type, apps, baseUrl, serverVersion }) =>
     Boolean(itemTypeToGlobalVariable[type])
 
 const loadPlugin = async ({ type, config, credentials }) => {
-    if (
-        !pluginIsAvailable({
-            type,
-        })
-    ) {
-        return
-    }
-
     const plugin = await fetchPlugin(type, credentials.baseUrl)
 
     if (!(plugin && plugin.load)) {

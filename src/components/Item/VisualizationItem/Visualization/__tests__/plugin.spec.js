@@ -8,13 +8,19 @@ import {
     EVENT_CHART,
     EVENT_VISUALIZATION,
 } from '../../../../../modules/itemTypes.js'
+import { loadExternalScript } from '../loadExternalScript.js'
 import {
     getPluginLaunchUrl,
     hasPluginAccess,
     hasStandalonePlugin,
     isPluginAppListed,
+    load,
     pluginIsAvailable,
 } from '../plugin.js'
+
+jest.mock('../loadExternalScript.js', () => ({
+    loadExternalScript: jest.fn(),
+}))
 
 const IDV_SERVER_VERSION = { major: 2, minor: 43, patch: 3 }
 const SERVER_VERSION_42 = { major: 2, minor: 42, patch: 0 }
@@ -171,6 +177,18 @@ describe('getPluginLaunchUrl', () => {
             })
         ).toBeUndefined()
     })
+    test.each([EVENT_REPORT, EVENT_CHART, VISUALIZATION, MAP])(
+        'does not throw for %s when apps is not passed',
+        (type) => {
+            expect(() =>
+                getPluginLaunchUrl({
+                    type,
+                    baseUrl: BASE_URL,
+                    serverVersion: IDV_SERVER_VERSION,
+                })
+            ).not.toThrow()
+        }
+    )
 })
 
 describe('hasPluginAccess', () => {
@@ -321,4 +339,57 @@ describe('isPluginAppListed', () => {
             isPluginAppListed({ type: APP, apps: [{ key: undefined }] })
         ).toBe(false)
     })
+})
+
+describe('load', () => {
+    const baseUrl = 'https://dhis2.test'
+
+    afterEach(() => {
+        delete global.eventReportPlugin
+        delete global.eventChartPlugin
+        jest.clearAllMocks()
+    })
+
+    test.each([
+        [
+            EVENT_REPORT,
+            'eventReportPlugin',
+            '/dhis-web-event-reports/eventreport.js',
+        ],
+        [
+            EVENT_CHART,
+            'eventChartPlugin',
+            '/dhis-web-event-visualizer/eventchart.js',
+        ],
+    ])(
+        'loads the %s plugin script and calls the plugin',
+        async (type, globalName, scriptPath) => {
+            const mockPlugin = { load: jest.fn() }
+
+            // the plugin script defines the global when it is evaluated
+            loadExternalScript.mockImplementation((src) =>
+                Promise.resolve().then(() => {
+                    if (src.endsWith(scriptPath)) {
+                        global[globalName] = mockPlugin
+                    }
+                })
+            )
+
+            await load(
+                { id: 'rainbow', type },
+                { id: 'rainbowVis' },
+                { credentials: { baseUrl } }
+            )
+
+            expect(loadExternalScript.mock.calls.map(([src]) => src)).toContain(
+                `${baseUrl}${scriptPath}`
+            )
+            expect(mockPlugin.load).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    id: 'rainbowVis',
+                    el: 'item-rainbow',
+                })
+            )
+        }
+    )
 })

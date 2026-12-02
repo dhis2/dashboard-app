@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { fireEvent, render } from '@testing-library/react'
 import React from 'react'
 import ContentMenuItem from '../ContentMenuItem.jsx'
 
@@ -55,4 +55,49 @@ describe('icons for EVENT_VISUALIZATION', () => {
         expect(() => renderIcon(undefined)).not.toThrow()
         expect(renderIcon(undefined)).toBe(renderIcon('LINE_LIST'))
     })
+})
+
+test('enabled item has an Insert button and inserts on click', () => {
+    const onInsert = jest.fn()
+    const props = {
+        name: 'Line list',
+        type: 'EVENT_VISUALIZATION',
+        url: 'http://ponies-r-us.com',
+        visType: 'LINE_LIST',
+        onInsert,
+    }
+    const { getByText } = render(<ContentMenuItem {...props} />)
+
+    fireEvent.click(getByText('Insert'))
+
+    expect(onInsert).toHaveBeenCalledTimes(1)
+})
+
+test('disabled item has no Insert button, a disabled LaunchLink and does not insert on click', () => {
+    const onInsert = jest.fn()
+    const openSpy = jest.spyOn(window, 'open').mockImplementation(() => {})
+    const props = {
+        name: 'Event column chart',
+        type: 'EVENT_VISUALIZATION',
+        url: 'http://ponies-r-us.com',
+        visType: 'COLUMN',
+        disabled: true,
+        onInsert,
+    }
+    const { queryByText, getByText, getByLabelText } = render(
+        <ContentMenuItem {...props} />
+    )
+
+    expect(queryByText('Insert')).toBeNull()
+
+    const launchLink = getByLabelText('Open visualization in new tab')
+    expect(launchLink).toBeDisabled()
+
+    fireEvent.click(launchLink)
+    fireEvent.click(getByText('Event column chart'))
+
+    expect(openSpy).not.toHaveBeenCalled()
+    expect(onInsert).not.toHaveBeenCalled()
+
+    openSpy.mockRestore()
 })

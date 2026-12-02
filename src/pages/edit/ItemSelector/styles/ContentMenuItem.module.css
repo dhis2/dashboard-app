@@ -42,3 +42,9 @@ li .buttonInsert {
 .launchLinkButton:hover {
     color: var(--colors-grey900);
 }
+
+.launchLinkButton:disabled,
+.launchLinkButton:disabled:hover {
+    color: var(--colors-grey400);
+    cursor: not-allowed;
+}

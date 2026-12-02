@@ -1,23 +1,30 @@
 import { dashboardDescriptionSel } from '../elements/viewDashboard.js'
-import { getApiBaseUrl } from '../support/utils.js'
+import { EXTENDED_TIMEOUT, resetShowDescription } from '../support/utils.js'
 
 const RESP_CODE_200 = 200
 const RESP_CODE_201 = 201
 
+after(() => {
+    resetShowDescription()
+})
+
 it('toggles show description', () => {
     // Send request to ensure that the description is not currently shown
-    cy.request({
-        method: 'PUT',
-        url: `${getApiBaseUrl()}/api/userDataStore/dashboard/showDescription`,
-        headers: {
-            'content-type': 'application/json',
-        },
-        body: 'false',
-    }).then((response) => {
+    resetShowDescription().then((response) => {
         expect(response.status).to.be.oneOf([RESP_CODE_201, RESP_CODE_200])
+
+        // The app loads showDescription on startup and stores the result.
+        // Wait for it before toggling, otherwise a late response overwrites
+        // the toggled value and the description disappears again.
+        cy.intercept({
+            method: 'GET',
+            pathname: '**/userDataStore/dashboard/showDescription',
+            times: 1,
+        }).as('getShowDescription')
 
         // Open dashboard and confirm that the description is not shown
         cy.visit('/')
+        cy.wait('@getShowDescription', EXTENDED_TIMEOUT)
         cy.getByDataTest('view-dashboard-title').should('be.visible')
         cy.get(dashboardDescriptionSel).should('not.exist')
 
