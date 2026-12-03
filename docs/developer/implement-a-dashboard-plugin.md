@@ -90,6 +90,7 @@ setDashboardItemDetails({
 ```
 
 `appUrl` is appended to the launch URL of the app (for example `https://your.dhis2/instance/api/apps/custom-app/index.html`) to build the "Open in app" link. The link is recomputed every time `setDashboardItemDetails` is called, so calling it without `appUrl` resets the link to the app's launch URL.
+
 -   **cacheId**: a string combining the dashboard id and the dashboard item id (`<dashboardId>-<itemId>`), which can be used as a cache key
 -   **isParentCached**: `true` when the dashboard containing the item has been made available offline
 
