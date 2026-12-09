@@ -1,6 +1,6 @@
 // Minimum installed app versions required for the various dashboard item to render correctly
 export const minDVVersion = [101, 0, 0]
-export const minIDVVersion = [0, 0, 0]
+export const minIDVVersion = [1, 0, 0]
 export const minLLVersion = [102, 0, 0]
 export const minMapsVersion = [101, 0, 0]
 
