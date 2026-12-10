@@ -1,3 +1,31 @@
+# [101.8.0](https://github.com/dhis2/dashboard-app/compare/v101.7.5...v101.8.0) (2026-12-10)
+
+
+### Features
+
+* add support for IDV plugin in 43+ [DHIS2-21962] ([#3344](https://github.com/dhis2/dashboard-app/issues/3344)) ([166ac6b](https://github.com/dhis2/dashboard-app/commit/166ac6bc7a88809be16a28c0ed85995e61de7ab0))
+
+## [101.7.5](https://github.com/dhis2/dashboard-app/compare/v101.7.4...v101.7.5) (2026-12-02)
+
+
+### Bug Fixes
+
+* disable non-LL event visualizations items in search results ([#3373](https://github.com/dhis2/dashboard-app/issues/3373)) ([b56dec6](https://github.com/dhis2/dashboard-app/commit/b56dec6057fd3e67ddd549e7a9ca2e0771f1224c))
+
+## [101.7.4](https://github.com/dhis2/dashboard-app/compare/v101.7.3...v101.7.4) (2026-12-01)
+
+
+### Bug Fixes
+
+* upgrade analytics to get the org unit apostrophe fix (DHIS2-17302) ([#3372](https://github.com/dhis2/dashboard-app/issues/3372)) ([aacc9b7](https://github.com/dhis2/dashboard-app/commit/aacc9b7f24faa5afaf16e43ef504b9bc32a457f7))
+
+## [101.7.3](https://github.com/dhis2/dashboard-app/compare/v101.7.2...v101.7.3) (2026-12-01)
+
+
+### Bug Fixes
+
+* fix regression where EV/ER items didn't load (DHIS2-22618) ([#3369](https://github.com/dhis2/dashboard-app/issues/3369)) ([daafbad](https://github.com/dhis2/dashboard-app/commit/daafbad7e7c56273f6ae252ea982a6db658871fc))
+
 ## [101.7.2](https://github.com/dhis2/dashboard-app/compare/v101.7.1...v101.7.2) (2026-10-29)
 
 

@@ -1,3 +1,4 @@
+import { VIS_TYPE_LINE_LIST, VIS_TYPE_PIVOT_TABLE } from '@dhis2/analytics'
 import { useConfig } from '@dhis2/app-runtime'
 import i18n from '@dhis2/d2-i18n'
 import { MenuItem, Divider } from '@dhis2/ui'
@@ -5,12 +6,26 @@ import PropTypes from 'prop-types'
 import React, { useState } from 'react'
 import { connect } from 'react-redux'
 import { tSetDashboardItems } from '../../../actions/editDashboard.js'
-import { getItemUrl, APP, VISUALIZATION } from '../../../modules/itemTypes.js'
+import {
+    getItemUrl,
+    APP,
+    VISUALIZATION,
+    EVENT_VISUALIZATION,
+} from '../../../modules/itemTypes.js'
 import { tAddListItemContent } from './actions.js'
 import ContentMenuItem from './ContentMenuItem.jsx'
 import HeaderMenuItem from './HeaderMenuItem.jsx'
 import { categorizedItems, listItemTypes } from './selectableItems.js'
 import classes from './styles/CategorizedMenuGroup.module.css'
+
+// Event visualization types the plugin can render
+const SUPPORTED_EVENT_VISUALIZATION_TYPES = new Set([
+    VIS_TYPE_LINE_LIST,
+    VIS_TYPE_PIVOT_TABLE,
+])
+
+export const isEventVisualizationTypeSupported = (visType) =>
+    SUPPORTED_EVENT_VISUALIZATION_TYPES.has(visType)
 
 const CategorizedMenuGroup = ({
     type,
@@ -21,7 +36,7 @@ const CategorizedMenuGroup = ({
     tAddListItemContent,
     onChangeItemsLimit,
 }) => {
-    const { baseUrl } = useConfig()
+    const { baseUrl, serverVersion } = useConfig()
     const [seeMore, setSeeMore] = useState(false)
 
     const addItem = (item) => () => {
@@ -55,15 +70,31 @@ const CategorizedMenuGroup = ({
         <>
             <HeaderMenuItem title={title} />
             {items.map((item) => {
-                const itemUrl = getItemUrl(type, item, baseUrl)
+                const itemUrl = getItemUrl({
+                    type,
+                    item,
+                    baseUrl,
+                    serverVersion,
+                })
+                // only the supported types can be added from the event visualizations results
+                const disabled =
+                    type === EVENT_VISUALIZATION &&
+                    Boolean(item.type) &&
+                    !isEventVisualizationTypeSupported(item.type)
+
                 return (
                     <ContentMenuItem
                         key={item.id || item.key}
                         type={type}
-                        visType={type === VISUALIZATION ? item.type : type}
+                        visType={
+                            [VISUALIZATION, EVENT_VISUALIZATION].includes(type)
+                                ? item.type
+                                : type
+                        }
                         name={item.displayName || item.name}
                         onInsert={addItem(item)}
                         url={itemUrl}
+                        disabled={disabled}
                     />
                 )
             })}
