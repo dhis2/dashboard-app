@@ -1,4 +1,4 @@
-import { VIS_TYPE_LINE_LIST } from '@dhis2/analytics'
+import { VIS_TYPE_LINE_LIST, VIS_TYPE_PIVOT_TABLE } from '@dhis2/analytics'
 import { useConfig } from '@dhis2/app-runtime'
 import i18n from '@dhis2/d2-i18n'
 import { MenuItem, Divider } from '@dhis2/ui'
@@ -18,6 +18,15 @@ import HeaderMenuItem from './HeaderMenuItem.jsx'
 import { categorizedItems, listItemTypes } from './selectableItems.js'
 import classes from './styles/CategorizedMenuGroup.module.css'
 
+// Event visualization types the plugin can render
+const SUPPORTED_EVENT_VISUALIZATION_TYPES = new Set([
+    VIS_TYPE_LINE_LIST,
+    VIS_TYPE_PIVOT_TABLE,
+])
+
+export const isEventVisualizationTypeSupported = (visType) =>
+    SUPPORTED_EVENT_VISUALIZATION_TYPES.has(visType)
+
 const CategorizedMenuGroup = ({
     type,
     title,
@@ -27,7 +36,7 @@ const CategorizedMenuGroup = ({
     tAddListItemContent,
     onChangeItemsLimit,
 }) => {
-    const { baseUrl } = useConfig()
+    const { baseUrl, serverVersion } = useConfig()
     const [seeMore, setSeeMore] = useState(false)
 
     const addItem = (item) => () => {
@@ -61,12 +70,17 @@ const CategorizedMenuGroup = ({
         <>
             <HeaderMenuItem title={title} />
             {items.map((item) => {
-                const itemUrl = getItemUrl(type, item, baseUrl)
-                // only line lists can be added from the event visualizations results
+                const itemUrl = getItemUrl({
+                    type,
+                    item,
+                    baseUrl,
+                    serverVersion,
+                })
+                // only the supported types can be added from the event visualizations results
                 const disabled =
                     type === EVENT_VISUALIZATION &&
                     Boolean(item.type) &&
-                    item.type !== VIS_TYPE_LINE_LIST
+                    !isEventVisualizationTypeSupported(item.type)
 
                 return (
                     <ContentMenuItem
