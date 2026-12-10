@@ -1,3 +1,10 @@
+# [101.8.0](https://github.com/dhis2/dashboard-app/compare/v101.7.5...v101.8.0) (2026-12-10)
+
+
+### Features
+
+* add support for IDV plugin in 43+ [DHIS2-21962] ([#3344](https://github.com/dhis2/dashboard-app/issues/3344)) ([166ac6b](https://github.com/dhis2/dashboard-app/commit/166ac6bc7a88809be16a28c0ed85995e61de7ab0))
+
 ## [101.7.5](https://github.com/dhis2/dashboard-app/compare/v101.7.4...v101.7.5) (2026-12-02)
 
 
