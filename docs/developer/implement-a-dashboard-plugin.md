@@ -25,7 +25,7 @@ pnpm create @dhis2/app my-dashboard-plugin --template plugin --pluginType dashbo
 
 ## Step 2: Add a plugin entry point
 
-To make your custom app a dashboard plugin, set the `pluginType` property to `"DASHBOARD"` (DHIS2 only lists apps with `pluginType` `DASHBOARD`, or without a `pluginType`, in the Dashboard item selector) and add a `plugin` property to the `entryPoints` property containing the path to the Plugin entry point file:
+To make your custom app a dashboard plugin, set the `pluginType` property to `"DASHBOARD"` and add a `plugin` property to the `entryPoints` property containing the path to the Plugin entry point file. The Dashboard item selector lists only plugins with the `DASHBOARD` type. Plugins without a `pluginType` are also listed, for historical reasons, but you should still set it.
 
 Below is an example of a `d2.config.js` file configured with a Dashboard plugin.
 
