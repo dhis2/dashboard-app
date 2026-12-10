@@ -412,8 +412,8 @@ msgstr "Event reports"
 msgid "Event charts"
 msgstr "Event charts"
 
-msgid "Event visualizations"
-msgstr "Event visualizations"
+msgid "Individual data visualizations"
+msgstr "Individual data visualizations"
 
 msgid "Line lists"
 msgstr "Line lists"

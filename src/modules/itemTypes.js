@@ -152,7 +152,7 @@ export const itemTypeMap = {
         propName: 'eventVisualization',
         pluralTitle: ({ serverVersion }) =>
             systemHasIdv(serverVersion)
-                ? i18n.t('Event visualizations')
+                ? i18n.t('Individual data visualizations')
                 : i18n.t('Line lists'),
         domainType: DOMAIN_TYPE_TRACKER,
         isVisualizationType: true,

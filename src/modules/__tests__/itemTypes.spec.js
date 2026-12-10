@@ -28,7 +28,7 @@ describe('version-aware accessors for EVENT_VISUALIZATION', () => {
             'Individual Data Visualizer'
         )
         expect(getPluralTitle(EVENT_VISUALIZATION, serverVersion)).toBe(
-            'Event visualizations'
+            'Individual data visualizations'
         )
     })
 
