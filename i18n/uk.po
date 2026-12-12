@@ -386,35 +386,19 @@ msgstr "Переглянути як мапу"
 msgid "There was a problem loading details for this item"
 msgstr ""
 
-msgid "No data to display"
-msgstr "Немає даних для відображення"
-
 msgid ""
-"Install Data Visualizer app ${minDVVersion.join(\n"
-"                            '.'\n"
-"                        )} or higher in order to display this item."
+"Install {{appName}} app {{appVersion}} or higher in order to display this "
+"item."
 msgstr ""
 
 msgid "Show without filters"
 msgstr "Показати без фільтрів"
 
-msgid ""
-"Install Line Listing app ${minLLVersion.join(\n"
-"                            '.'\n"
-"                        )} or higher in order to display this item."
-msgstr ""
-
 msgid "Maps with Earth Engine layers cannot be displayed when offline"
 msgstr "Карти з шарами Earth Engine не відображаються в автономному режимі"
 
-msgid ""
-"Install Maps app ${minMapsVersion.join(\n"
-"                            '.'\n"
-"                        )} or higher in order to display this item."
-msgstr ""
-"Встановити програму Карти ${minMapsVersion.join(\n"
-"                            '.'\n"
-"                        )} або вище, щоб відобразити цей елемент."
+msgid "No data to display"
+msgstr "Немає даних для відображення"
 
 msgid "Unable to load the plugin for this item"
 msgstr "Неможливо завантажити плагін для цього елемента"
@@ -442,6 +426,9 @@ msgstr "Звіти про події"
 
 msgid "Event charts"
 msgstr "Діаграми подій"
+
+msgid "Individual data visualizations"
+msgstr ""
 
 msgid "Line lists"
 msgstr "Списки рядків"

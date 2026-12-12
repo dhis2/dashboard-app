@@ -387,38 +387,19 @@ msgstr "ເບິ່ງເປັນແຜນທີ່"
 msgid "There was a problem loading details for this item"
 msgstr "ມີບັນຫາໃນການໂຫຼດລາຍລະອຽດສຳລັບລາຍການນີ້"
 
-msgid "No data to display"
-msgstr "ບໍ່ມີຂໍ້ມູນທີ່ຈະສະແດງ"
-
 msgid ""
-"Install Data Visualizer app ${minDVVersion.join(\n"
-"                            '.'\n"
-"                        )} or higher in order to display this item."
+"Install {{appName}} app {{appVersion}} or higher in order to display this "
+"item."
 msgstr ""
-"ຕິດຕັ້ງແອັບ ການສ້າງຮູບພາບຈາກຂໍ້ມູນ ເວີຊັນ ${minDVVersion.join('.')} ຫຼື "
-"ສູງກວ່າ ເພື່ອສະແດງຜົນລາຍການນີ້."
 
 msgid "Show without filters"
 msgstr "ສະແດງໂດຍບໍ່ມີຕົວກອງ"
 
-msgid ""
-"Install Line Listing app ${minLLVersion.join(\n"
-"                            '.'\n"
-"                        )} or higher in order to display this item."
-msgstr ""
-"ຕິດຕັ້ງແອັບ Line Listing ເວີຊັນ ${minLLVersion.join('.')} ຫຼື ສູງກວ່າ "
-"ເພື່ອສະແດງຜົນລາຍການນີ້."
-
 msgid "Maps with Earth Engine layers cannot be displayed when offline"
 msgstr "ແຜນທີ່ທີ່ມີຊັ້ນຂໍ້ມູນ Earth Engine ບໍ່ສາມາດສະແດງໄດ້ໃນຂະນະທີ່ອອບລາຍ"
 
-msgid ""
-"Install Maps app ${minMapsVersion.join(\n"
-"                            '.'\n"
-"                        )} or higher in order to display this item."
-msgstr ""
-"ຕິດຕັ້ງແອັບ ແຜ່ນທີ່ ເວີຊັນ ${minMapsVersion.join('.')} ຫຼື ສູງກວ່າ "
-"ເພື່ອສະແດງຜົນລາຍການນີ້."
+msgid "No data to display"
+msgstr "ບໍ່ມີຂໍ້ມູນທີ່ຈະສະແດງ"
 
 msgid "Unable to load the plugin for this item"
 msgstr "ບໍ່ສາມາດໂຫຼດປລັກອິນສຳລັບລາຍການນີ້ໄດ້"
@@ -446,6 +427,9 @@ msgstr "ບົດລາຍງານເຫດການ"
 
 msgid "Event charts"
 msgstr "ແຜນພູມເຫດການ"
+
+msgid "Individual data visualizations"
+msgstr ""
 
 msgid "Line lists"
 msgstr "ລາຍຊື່ (Line lists)"
