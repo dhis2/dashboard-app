@@ -128,6 +128,7 @@ describe('view dashboard', () => {
 
     it('displays print layout preview and then print one-item-per-page preview', () => {
         const title = 'Delivery'
+        cy.visit('/')
         getNavigationMenuItem(title).click()
 
         confirmViewMode(title)
