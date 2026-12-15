@@ -9,7 +9,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-05-07T22:45:54.825Z\n"
+"POT-Creation-Date: 2026-10-27T14:40:38.559Z\n"
 "PO-Revision-Date: 2019-06-25 12:37+0000\n"
 "Last-Translator: Éva Tamási, 2026\n"
 "Language-Team: Ukrainian (https://app.transifex.com/hisp-uio/teams/100509/uk/)\n"
@@ -96,6 +96,12 @@ msgid "Show chart controls on dashboard items"
 msgstr ""
 
 msgid "Expand filters"
+msgstr ""
+
+msgid "Security"
+msgstr "Безпека"
+
+msgid "Restrict data by organisation unit hierarchy"
 msgstr ""
 
 msgid "Delete dashboard"
@@ -282,6 +288,13 @@ msgstr "Видалити цей об'єкт"
 msgid "This item has been shortened to fit on one page"
 msgstr "Цей об'єкт скорочено для розміщення на одній сторінці"
 
+msgid ""
+"You don't have access to the {{appName}} app needed to display this item"
+msgstr ""
+
+msgid "Contact your system administrator for access"
+msgstr ""
+
 msgid "The plugin needed to display this item is not available"
 msgstr ""
 
@@ -373,35 +386,19 @@ msgstr "Переглянути як мапу"
 msgid "There was a problem loading details for this item"
 msgstr ""
 
-msgid "No data to display"
-msgstr "Немає даних для відображення"
-
 msgid ""
-"Install Data Visualizer app ${minDVVersion.join(\n"
-"                            '.'\n"
-"                        )} or higher in order to display this item."
+"Install {{appName}} app {{appVersion}} or higher in order to display this "
+"item."
 msgstr ""
 
 msgid "Show without filters"
 msgstr "Показати без фільтрів"
 
-msgid ""
-"Install Line Listing app ${minLLVersion.join(\n"
-"                            '.'\n"
-"                        )} or higher in order to display this item."
-msgstr ""
-
 msgid "Maps with Earth Engine layers cannot be displayed when offline"
 msgstr "Карти з шарами Earth Engine не відображаються в автономному режимі"
 
-msgid ""
-"Install Maps app ${minMapsVersion.join(\n"
-"                            '.'\n"
-"                        )} or higher in order to display this item."
-msgstr ""
-"Встановити програму Карти ${minMapsVersion.join(\n"
-"                            '.'\n"
-"                        )} або вище, щоб відобразити цей елемент."
+msgid "No data to display"
+msgstr "Немає даних для відображення"
 
 msgid "Unable to load the plugin for this item"
 msgstr "Неможливо завантажити плагін для цього елемента"
@@ -429,6 +426,9 @@ msgstr "Звіти про події"
 
 msgid "Event charts"
 msgstr "Діаграми подій"
+
+msgid "Individual data visualizations"
+msgstr ""
 
 msgid "Line lists"
 msgstr "Списки рядків"
@@ -797,12 +797,4 @@ msgid "1 minute per slide"
 msgstr ""
 
 msgid "2 minutes per slide"
-msgstr ""
-
-msgctxt "Application title"
-msgid "__MANIFEST_APP_TITLE"
-msgstr "Інформаційна панель (дашборд)"
-
-msgctxt "Application description"
-msgid "__MANIFEST_APP_DESCRIPTION"
 msgstr ""

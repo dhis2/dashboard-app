@@ -1,13 +1,13 @@
 # Translators:
 # Viktor Varland <viktor@dhis2.org>, 2025
-# 晓东 林 <13981924470@126.com>, 2025
 # Philip Larsen Donnelly, 2025
+# 晓东 林 <13981924470@126.com>, 2026
 # easylin <lin_xd@126.com>, 2026
 # 
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-05-07T22:45:54.825Z\n"
+"POT-Creation-Date: 2026-10-27T14:40:38.559Z\n"
 "PO-Revision-Date: 2019-06-25 12:37+0000\n"
 "Last-Translator: easylin <lin_xd@126.com>, 2026\n"
 "Language-Team: Chinese (https://app.transifex.com/hisp-uio/teams/100509/zh/)\n"
@@ -95,6 +95,12 @@ msgstr "在仪表盘条目上显示图表控件"
 
 msgid "Expand filters"
 msgstr "扩展过滤器"
+
+msgid "Security"
+msgstr "安全"
+
+msgid "Restrict data by organisation unit hierarchy"
+msgstr "根据组织单位层级限制数据 "
 
 msgid "Delete dashboard"
 msgstr "删除仪表盘"
@@ -268,6 +274,13 @@ msgstr "删除该条目"
 msgid "This item has been shortened to fit on one page"
 msgstr "此项已缩短为适合一页"
 
+msgid ""
+"You don't have access to the {{appName}} app needed to display this item"
+msgstr "您无权访问显示此项目所需的{{appName}} 应用"
+
+msgid "Contact your system administrator for access"
+msgstr "请联系您的系统管理员以获取访问权限"
+
 msgid "The plugin needed to display this item is not available"
 msgstr "显示此项目所需的插件不可用"
 
@@ -356,41 +369,19 @@ msgstr "查看地图"
 msgid "There was a problem loading details for this item"
 msgstr "加载此条目的详细信息时出现问题"
 
-msgid "No data to display"
-msgstr "没有数据可显示"
-
 msgid ""
-"Install Data Visualizer app ${minDVVersion.join(\n"
-"                            '.'\n"
-"                        )} or higher in order to display this item."
+"Install {{appName}} app {{appVersion}} or higher in order to display this "
+"item."
 msgstr ""
-"安装数据展示台应用程序 ${minDVVersion.join(\n"
-"                            '.'\n"
-"                        )}或更高版本才能显示此项目。"
 
 msgid "Show without filters"
 msgstr "显示无过滤器"
 
-msgid ""
-"Install Line Listing app ${minLLVersion.join(\n"
-"                            '.'\n"
-"                        )} or higher in order to display this item."
-msgstr ""
-"安装行列表应用程序 ${minLLVersion.join(\n"
-"                            '.'\n"
-"                        )} 或更高版本才能显示此项目。"
-
 msgid "Maps with Earth Engine layers cannot be displayed when offline"
 msgstr "离线时无法显示带有地球引擎图层的地图"
 
-msgid ""
-"Install Maps app ${minMapsVersion.join(\n"
-"                            '.'\n"
-"                        )} or higher in order to display this item."
-msgstr ""
-"安装地图应用程序 ${minMapsVersion.join(\n"
-"                            '.'\n"
-"                        )}或更高版本才能显示此项目。"
+msgid "No data to display"
+msgstr "没有数据可显示"
 
 msgid "Unable to load the plugin for this item"
 msgstr "不能载入该条目的插件"
@@ -418,6 +409,9 @@ msgstr "事件报表应用"
 
 msgid "Event charts"
 msgstr "事件图表应用"
+
+msgid "Individual data visualizations"
+msgstr ""
 
 msgid "Line lists"
 msgstr "行列表应用"
@@ -752,11 +746,3 @@ msgstr "每张幻灯片 1 分钟"
 
 msgid "2 minutes per slide"
 msgstr "每张幻灯片 2 分钟"
-
-msgctxt "Application title"
-msgid "__MANIFEST_APP_TITLE"
-msgstr "仪表盘"
-
-msgctxt "Application description"
-msgid "__MANIFEST_APP_DESCRIPTION"
-msgstr "DHIS2 驾驶舱小程序"

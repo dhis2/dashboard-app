@@ -6,17 +6,17 @@
 # Edem Kossi <ekossi@hispwca.org>, 2022
 # Viktor Varland <viktor@dhis2.org>, 2025
 # Karoline Tufte Lien <karoline@dhis2.org>, 2025
+# Philip Larsen Donnelly, 2025
 # Yao Selom SAKA (HISP WCA) <ysaka@hispwca.org>, 2025
-# Cyrille Kabrane, 2025
 # Esther Tokouli, 2025
-# Philip Larsen Donnelly, 2026
+# Cyrille Kabrane, 2026
 # 
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-05-07T22:45:54.825Z\n"
+"POT-Creation-Date: 2026-10-27T14:40:38.559Z\n"
 "PO-Revision-Date: 2019-06-25 12:37+0000\n"
-"Last-Translator: Philip Larsen Donnelly, 2026\n"
+"Last-Translator: Cyrille Kabrane, 2026\n"
 "Language-Team: French (https://app.transifex.com/hisp-uio/teams/100509/fr/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -115,6 +115,12 @@ msgstr "Afficher les contrôles graphiques sur les items du tableau de bord"
 
 msgid "Expand filters"
 msgstr "Développer les filtres"
+
+msgid "Security"
+msgstr "Sécurité"
+
+msgid "Restrict data by organisation unit hierarchy"
+msgstr ""
 
 msgid "Delete dashboard"
 msgstr "Supprimer le tableau de bord"
@@ -301,6 +307,13 @@ msgstr "Supprimer cet item "
 msgid "This item has been shortened to fit on one page"
 msgstr "Cet élément a été réduit pour tenir sur une page"
 
+msgid ""
+"You don't have access to the {{appName}} app needed to display this item"
+msgstr ""
+
+msgid "Contact your system administrator for access"
+msgstr ""
+
 msgid "The plugin needed to display this item is not available"
 msgstr ""
 "Le module d'extension (plugin) nécessaire pour afficher cet item n'est pas "
@@ -401,43 +414,21 @@ msgstr "Afficher comme carte"
 msgid "There was a problem loading details for this item"
 msgstr "Un problème est survenu lors du chargement des détails pour cet item"
 
-msgid "No data to display"
-msgstr "Aucune donnée à afficher"
-
 msgid ""
-"Install Data Visualizer app ${minDVVersion.join(\n"
-"                            '.'\n"
-"                        )} or higher in order to display this item."
+"Install {{appName}} app {{appVersion}} or higher in order to display this "
+"item."
 msgstr ""
-"Installer l'application Visualiseur de données ${minDVVersion.join(\n"
-"                            '.'\n"
-"                        )} ou une version supérieure pour afficher cet item."
 
 msgid "Show without filters"
 msgstr "Afficher sans filtre"
-
-msgid ""
-"Install Line Listing app ${minLLVersion.join(\n"
-"                            '.'\n"
-"                        )} or higher in order to display this item."
-msgstr ""
-"Installer l'application Liste de Lignes ${minLLVersion.join(\n"
-"                            '.'\n"
-"                        )} ou une version supérieure pour afficher cet item."
 
 msgid "Maps with Earth Engine layers cannot be displayed when offline"
 msgstr ""
 "Impossible d'afficher les cartes contenant des couches Earth Engine en mode "
 "hors ligne"
 
-msgid ""
-"Install Maps app ${minMapsVersion.join(\n"
-"                            '.'\n"
-"                        )} or higher in order to display this item."
-msgstr ""
-"Installer l'application Cartes ${minMapsVersion.join(\n"
-"                            '.'\n"
-"                        )} ou une version plus récente pour afficher cet item."
+msgid "No data to display"
+msgstr "Aucune donnée à afficher"
 
 msgid "Unable to load the plugin for this item"
 msgstr "Impossible de charger le plugin pour cet item"
@@ -465,6 +456,9 @@ msgstr "Rapports d'événements"
 
 msgid "Event charts"
 msgstr "Tableaux d'événements"
+
+msgid "Individual data visualizations"
+msgstr ""
 
 msgid "Line lists"
 msgstr "Listes de lignes"
@@ -840,11 +834,3 @@ msgstr "1 minute par diapositive"
 
 msgid "2 minutes per slide"
 msgstr "2 minutes par diapositive"
-
-msgctxt "Application title"
-msgid "__MANIFEST_APP_TITLE"
-msgstr "Tableau de bord"
-
-msgctxt "Application description"
-msgid "__MANIFEST_APP_DESCRIPTION"
-msgstr ""
