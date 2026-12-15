@@ -9,10 +9,7 @@ import {
 } from '../elements/index.js'
 import { EXTENDED_TIMEOUT } from '../support/utils.js'
 
-// The print-preview test navigates via the nav menu rather than cy.visit and
-// relies on the app already being loaded by a previous test, so this spec opts
-// out of the global test isolation.
-describe('view dashboard', { testIsolation: false }, () => {
+describe('view dashboard', () => {
     it('switches between dashboards', () => {
         // Open the Delivery dashboard
         cy.visit('/')
@@ -131,6 +128,7 @@ describe('view dashboard', { testIsolation: false }, () => {
 
     it('displays print layout preview and then print one-item-per-page preview', () => {
         const title = 'Delivery'
+        cy.visit('/')
         getNavigationMenuItem(title).click()
 
         confirmViewMode(title)
