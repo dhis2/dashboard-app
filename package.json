@@ -42,7 +42,7 @@
     "devDependencies": {
         "@babel/plugin-syntax-dynamic-import": "^7.8.3",
         "@cypress/webpack-preprocessor": "^6.0.2",
-        "@dhis2/cli-app-scripts": "^12.11.9",
+        "@dhis2/cli-app-scripts": "^12.12.1",
         "@dhis2/cli-style": "^10.7.10",
         "@dhis2/cypress-commands": "^10.1.2",
         "@dhis2/cypress-plugins": "^10.1.2",
