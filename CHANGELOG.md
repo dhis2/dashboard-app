@@ -1,3 +1,10 @@
+## [101.8.1](https://github.com/dhis2/dashboard-app/compare/v101.8.0...v101.8.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **translations:** sync translations from transifex (master) ([#3348](https://github.com/dhis2/dashboard-app/issues/3348)) ([c69ad9e](https://github.com/dhis2/dashboard-app/commit/c69ad9e1611143f9f3e6474f84e8c3d2485dc40e))
+
 # [101.8.0](https://github.com/dhis2/dashboard-app/compare/v101.7.5...v101.8.0) (2026-12-10)
 
 
