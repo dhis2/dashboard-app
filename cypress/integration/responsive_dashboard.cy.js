@@ -34,7 +34,9 @@ const switchToWideScreen = () => {
     cy.wait(1000) // eslint-disable-line cypress/no-unnecessary-waiting
 }
 
-describe('Responsive Dashboard', () => {
+// Tests build on each other (e.g. "creates a new dashboard" relies on the
+// previous test's page), so this spec opts out of the global test isolation.
+describe('Responsive Dashboard', { testIsolation: false }, () => {
     it('views a dashboard on small and wide screens', () => {
         cy.visit(`/${dashboards.Delivery.route}`)
         confirmViewMode('Delivery')

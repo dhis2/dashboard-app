@@ -9,7 +9,10 @@ import {
 } from '../elements/index.js'
 import { EXTENDED_TIMEOUT } from '../support/utils.js'
 
-describe('view dashboard', () => {
+// The print-preview test navigates via the nav menu rather than cy.visit and
+// relies on the app already being loaded by a previous test, so this spec opts
+// out of the global test isolation.
+describe('view dashboard', { testIsolation: false }, () => {
     it('switches between dashboards', () => {
         // Open the Delivery dashboard
         cy.visit('/')
