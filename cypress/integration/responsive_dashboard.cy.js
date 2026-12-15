@@ -115,6 +115,8 @@ describe('Responsive Dashboard', () => {
     })
 
     it('creates a new dashboard on small and wide screens', () => {
+        cy.visit('/')
+
         // Start a new dashboard
         cy.get(newButtonSel, EXTENDED_TIMEOUT).click()
 

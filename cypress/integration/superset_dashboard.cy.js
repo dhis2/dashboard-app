@@ -29,6 +29,11 @@ const SUPERSET_DASHBOARD_STUB = `
 const getInputByLabelText = (labelText, inputTag = 'input') =>
     cy.get('form').contains('label', labelText).parent().find(inputTag)
 
+// The whole embedded-superset-dashboard lifecycle (create → view → edit →
+// delete) runs as a single test because each step builds on the state the
+// previous one leaves behind. Keeping it as one test lets the spec run with
+// the global test isolation enabled: it is cleared on entry (so it cannot be
+// contaminated by a preceding spec) and has no state to clear between steps.
 describe('Creating, viewing, editing and deleting an embedded superset dashboard', () => {
     let UNIQUE_CODE = null
 
@@ -89,7 +94,11 @@ describe('Creating, viewing, editing and deleting an embedded superset dashboard
         })
     })
 
-    it('creates an embedded superset dashboard', () => {
+    it('creates, views, edits and deletes an embedded superset dashboard', () => {
+        // --- Create the embedded superset dashboard ---
+
+        cy.log('Create the dashboard')
+
         // Start a new dashboard from the start page
         cy.visit('#/start')
 
@@ -151,31 +160,41 @@ describe('Creating, viewing, editing and deleting an embedded superset dashboard
             .and('have.attr', 'aria-expanded', 'false')
         // Close the menu by clicking the backdrop
         cy.get('.backdrop').should('be.visible').click()
-    })
 
-    it(
-        'shows the External source tag in the correct position in small screen',
-        { viewportWidth: 460, viewportHeight: 600 },
-        () => {
-            cy.getByDataTest('title-bar')
-                .contains('External source')
-                .should('not.exist')
-            cy.getByDataTest('inner-scroll-container')
-                .contains('External source')
-                .should('be.visible')
-        }
-    )
+        // --- External source tag is positioned correctly in small screen ---
 
-    it('shows and hides the description', () => {
+        cy.log('Check External source tag position in small screen')
+
+        cy.viewport(460, 600)
+        // to account for debounced window resize
+        cy.wait(1000) // eslint-disable-line cypress/no-unnecessary-waiting
+        cy.getByDataTest('title-bar')
+            .contains('External source')
+            .should('not.exist')
+        cy.getByDataTest('inner-scroll-container')
+            .contains('External source')
+            .should('be.visible')
+
+        // Back to the default (wide) viewport for the remaining steps
+        cy.viewport(1280, 800)
+        // to account for debounced window resize
+        cy.wait(1000) // eslint-disable-line cypress/no-unnecessary-waiting
+
+        // --- Show and hide the description ---
+
+        cy.log('Show and hide the description')
+
         cy.getByDataTest('more-actions-button').should('be.enabled').click()
         cy.contains('a', 'Show description').should('be.visible').click()
         cy.contains(DESCRIPTION).should('be.visible')
         cy.getByDataTest('more-actions-button').should('be.enabled').click()
         cy.contains('a', 'Hide description').should('be.visible').click()
         cy.contains(DESCRIPTION_UPATED).should('not.exist')
-    })
 
-    it('stars and unstars the superset embedded dashboard', () => {
+        // --- Star and unstar the dashboard ---
+
+        cy.log('Star and unstar the dashboard')
+
         // Can be starred via menu bar
         cy.getByDataTest('dashboard-unstarred').click()
         cy.getByDataTest('dashboard-starred').should('be.visible')
@@ -183,16 +202,20 @@ describe('Creating, viewing, editing and deleting an embedded superset dashboard
         cy.getByDataTest('more-actions-button').should('be.enabled').click()
         cy.contains('a', 'Unstar dashboard').should('be.visible').click()
         cy.getByDataTest('dashboard-unstarred').should('be.visible')
-    })
 
-    it('can open the sharing dialog', () => {
+        // --- Open the sharing dialog ---
+
+        cy.log('Open the sharing dialog')
+
         cy.contains('button', 'Share').should('be.enabled').click()
         cy.contains('h1', `Sharing and access: ${NAME}`).should('be.visible')
         // We don't test the actual sharing, just if the sharing modal pops up
         cy.contains('button', 'Close').should('be.enabled').click()
-    })
 
-    it('edits the superset embedded dashboard', () => {
+        // --- Edit the dashboard ---
+
+        cy.log('Edit the dashboard')
+
         cy.contains('button', 'Edit').should('be.enabled').click()
         cy.contains('Edit external dashboard').should('be.visible')
         // Check all initial values are as when created and change some of them
@@ -233,15 +256,19 @@ describe('Creating, viewing, editing and deleting an embedded superset dashboard
             .should('be.visible')
             .and('have.attr', 'src')
             .and('contain', UUID_UPDATED)
-    })
 
-    it('hides the description', () => {
+        // --- Hide the description again ---
+
+        cy.log('Hide the description again')
+
         cy.getByDataTest('more-actions-button').should('be.enabled').click()
         cy.contains('a', 'Hide description').should('be.visible').click()
         cy.contains(DESCRIPTION_UPATED).should('not.exist')
-    })
 
-    it('deletes the new superset embedded dashboard', () => {
+        // --- Delete the dashboard ---
+
+        cy.log('Delete the dashboard')
+
         cy.contains('Edit').should('be.enabled').click()
         cy.contains('Edit external dashboard').should('be.visible')
         cy.contains('button', 'Delete dashboard').should('be.enabled').click()

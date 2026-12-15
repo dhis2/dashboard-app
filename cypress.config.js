@@ -27,9 +27,12 @@ module.exports = defineConfig({
         viewportWidth: 1280,
         viewportHeight: 800,
         defaultCommandTimeout: 15000,
-        /* Globally disable test isolation because the test suite
-         * contains many tests with sequential steps */
-        testIsolation: false,
+        /* Isolate tests by default so browser state (cookies, localStorage,
+         * sessionStorage) cannot leak from one spec file into the next and
+         * cause order-dependent failures. Specs whose tests deliberately build
+         * on each other opt out with `{ testIsolation: false }` on their
+         * describe block. */
+        testIsolation: true,
         // Record video
         video: true,
         // Enabled to reduce the risk of out-of-memory issues
