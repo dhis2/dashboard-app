@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-10-27T14:40:38.559Z\n"
-"PO-Revision-Date: 2026-10-27T14:40:38.560Z\n"
+"POT-Creation-Date: 2026-12-15T08:59:59.825Z\n"
+"PO-Revision-Date: 2026-12-15T08:59:59.826Z\n"
 
 msgid "Untitled dashboard"
 msgstr "Untitled dashboard"
@@ -778,3 +778,11 @@ msgstr "1 minute per slide"
 
 msgid "2 minutes per slide"
 msgstr "2 minutes per slide"
+
+msgctxt "Application title"
+msgid "__MANIFEST_APP_TITLE"
+msgstr "Dashboard"
+
+msgctxt "Application description"
+msgid "__MANIFEST_APP_DESCRIPTION"
+msgstr "DHIS2 Dashboard app"
