@@ -6,17 +6,17 @@
 # Edem Kossi <ekossi@hispwca.org>, 2022
 # Viktor Varland <viktor@dhis2.org>, 2025
 # Karoline Tufte Lien <karoline@dhis2.org>, 2025
-# Philip Larsen Donnelly, 2025
 # Yao Selom SAKA (HISP WCA) <ysaka@hispwca.org>, 2025
 # Esther Tokouli, 2025
 # Cyrille Kabrane, 2026
+# Philip Larsen Donnelly, 2026
 # 
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-10-27T14:40:38.559Z\n"
+"POT-Creation-Date: 2026-12-15T08:59:59.825Z\n"
 "PO-Revision-Date: 2019-06-25 12:37+0000\n"
-"Last-Translator: Cyrille Kabrane, 2026\n"
+"Last-Translator: Philip Larsen Donnelly, 2026\n"
 "Language-Team: French (https://app.transifex.com/hisp-uio/teams/100509/fr/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -834,3 +834,11 @@ msgstr "1 minute par diapositive"
 
 msgid "2 minutes per slide"
 msgstr "2 minutes par diapositive"
+
+msgctxt "Application title"
+msgid "__MANIFEST_APP_TITLE"
+msgstr "Tableau de bord"
+
+msgctxt "Application description"
+msgid "__MANIFEST_APP_DESCRIPTION"
+msgstr ""

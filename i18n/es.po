@@ -8,16 +8,16 @@
 # Janeth Cruz, 2025
 # Enzo Nicolas Rossi <enzo@dhis2.org>, 2025
 # Viktor Varland <viktor@dhis2.org>, 2025
-# Philip Larsen Donnelly, 2025
 # Bruno Raimbault, 2025
 # Pablo Pajuelo Cabezas <pablo@dhis2.org>, 2026
+# Philip Larsen Donnelly, 2026
 # 
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-10-27T14:40:38.559Z\n"
+"POT-Creation-Date: 2026-12-15T08:59:59.825Z\n"
 "PO-Revision-Date: 2019-06-25 12:37+0000\n"
-"Last-Translator: Pablo Pajuelo Cabezas <pablo@dhis2.org>, 2026\n"
+"Last-Translator: Philip Larsen Donnelly, 2026\n"
 "Language-Team: Spanish (https://app.transifex.com/hisp-uio/teams/100509/es/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -811,3 +811,11 @@ msgstr "1 minuto por diapositiva"
 
 msgid "2 minutes per slide"
 msgstr "2 minutos por diapositiva"
+
+msgctxt "Application title"
+msgid "__MANIFEST_APP_TITLE"
+msgstr "Tablero"
+
+msgctxt "Application description"
+msgid "__MANIFEST_APP_DESCRIPTION"
+msgstr ""

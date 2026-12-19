@@ -7,13 +7,14 @@
 # Aprisa Chrysantina <aprisa.chrysantina@gmail.com>, 2025
 # Viktor Varland <viktor@dhis2.org>, 2025
 # Transifex Bot <>, 2026
+# ratih syabrina, 2026
 # 
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-10-27T14:40:38.559Z\n"
+"POT-Creation-Date: 2026-12-15T08:59:59.825Z\n"
 "PO-Revision-Date: 2019-06-25 12:37+0000\n"
-"Last-Translator: Transifex Bot <>, 2026\n"
+"Last-Translator: ratih syabrina, 2026\n"
 "Language-Team: Indonesian (https://app.transifex.com/hisp-uio/teams/100509/id/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -378,32 +379,19 @@ msgstr "Lihat sebagai Peta"
 msgid "There was a problem loading details for this item"
 msgstr ""
 
-msgid "No data to display"
-msgstr "Tidak ada data untuk ditampilkan"
-
 msgid ""
-"Install Data Visualizer app ${minDVVersion.join(\n"
-"                            '.'\n"
-"                        )} or higher in order to display this item."
+"Install {{appName}} app {{appVersion}} or higher in order to display this "
+"item."
 msgstr ""
 
 msgid "Show without filters"
 msgstr ""
 
-msgid ""
-"Install Line Listing app ${minLLVersion.join(\n"
-"                            '.'\n"
-"                        )} or higher in order to display this item."
-msgstr ""
-
 msgid "Maps with Earth Engine layers cannot be displayed when offline"
 msgstr ""
 
-msgid ""
-"Install Maps app ${minMapsVersion.join(\n"
-"                            '.'\n"
-"                        )} or higher in order to display this item."
-msgstr ""
+msgid "No data to display"
+msgstr "Tidak ada data untuk ditampilkan"
 
 msgid "Unable to load the plugin for this item"
 msgstr "Tidak dapat memuat plugin untuk item ini"
@@ -431,6 +419,9 @@ msgstr "Laporan kejadian"
 
 msgid "Event charts"
 msgstr "Grafik kejadian"
+
+msgid "Individual data visualizations"
+msgstr ""
 
 msgid "Line lists"
 msgstr ""
@@ -773,4 +764,12 @@ msgid "1 minute per slide"
 msgstr ""
 
 msgid "2 minutes per slide"
+msgstr ""
+
+msgctxt "Application title"
+msgid "__MANIFEST_APP_TITLE"
+msgstr "Dasbor"
+
+msgctxt "Application description"
+msgid "__MANIFEST_APP_DESCRIPTION"
 msgstr ""

@@ -8,7 +8,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-10-27T14:40:38.559Z\n"
+"POT-Creation-Date: 2026-12-15T08:59:59.825Z\n"
 "PO-Revision-Date: 2019-06-25 12:37+0000\n"
 "Last-Translator: Saysamone Sibounma, 2026\n"
 "Language-Team: Lao (https://app.transifex.com/hisp-uio/teams/100509/lo/)\n"
@@ -781,3 +781,11 @@ msgstr "1 ນາທີຕໍ່ສະໄລ້"
 
 msgid "2 minutes per slide"
 msgstr "2 ນາທີຕໍ່ສະໄລ້"
+
+msgctxt "Application title"
+msgid "__MANIFEST_APP_TITLE"
+msgstr "ກະດານຂ່າວ"
+
+msgctxt "Application description"
+msgid "__MANIFEST_APP_DESCRIPTION"
+msgstr ""
